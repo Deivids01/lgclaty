@@ -144,6 +144,8 @@ fun ProfilesScreen(vm: MainViewModel) {
                     is PfDialog.Edit -> EditDialog(vm, d.p, profiles, onDone = { dialog = null }, onToast = { toast = it },
                         onDelete = { p -> dialog = PfDialog.Confirm(p) },
                         onPin = { p -> dialog = if (p.locked) PfDialog.Pin(p, false, change = true) else PfDialog.Pin(p, true) })
+                    is PfDialog.Confirm -> ConfirmDialog(d.p, onCancel = { dialog = PfDialog.Edit(d.p) },
+                        onDelete = { vm.deleteProfile(d.p.id); dialog = null; toast = "Perfil eliminado" })
                     is PfDialog.Pin -> PinDialog(
                         d.p, d.set,
                         verify = { pin, cb -> vm.verifyPin(d.p, pin, cb) },
